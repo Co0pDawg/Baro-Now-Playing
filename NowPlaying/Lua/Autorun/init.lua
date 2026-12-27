@@ -18,9 +18,15 @@ M.VANILLA_SOURCE = "Barotrauma soundtrack"
 M.CARD_TAG = "NowPlaying.card"
 M.PATCH_ID = "NowPlaying.GUI.Update"
 M.STOP_HOOK_ID = "NowPlaying.stop"
+M.ROUND_HOOK_ID = "NowPlaying.roundStart"
 
 M.DT = 1 / 60
 M.POLL_INTERVAL = 15
+
+-- At round start the game may start a few songs before one fits the place. It rechecks every 5 s and fades the old
+-- song for about 5 s more, so a song that lasted 11 s normally stays. Counted in polls of 0.25 s.
+M.SETTLE_POLLS = 44
+M.SETTLE_MAX_POLLS = 180 -- after 45 s show whatever plays
 M.BAR_INTERVAL = 4
 M.SLIDE_IN_SECONDS = 0.26
 M.SLIDE_OUT_SECONDS = 0.32
@@ -253,6 +259,11 @@ local logged_first_song = false
 local texts_pending = false -- the song's texts are not on the card yet; retried every tick until they are
 
 local last_shown_path = nil
+
+local settling = false -- a round just started: wait until one song stays
+local settle_path = nil
+local settle_same = 0 -- polls that saw settle_path
+local settle_total = 0
 local current_title = ""
 local current_source = ""
 
@@ -815,6 +826,30 @@ local function show_song(path, title, source)
     end
 end
 
+local function on_round_start()
+    settling = true
+    settle_path = nil
+    settle_same = 0
+    settle_total = 0
+end
+
+-- True while the round's first songs are still changing. path is nil when no song plays.
+local function is_settling(path)
+    if not settling then return false end
+    settle_total = settle_total + 1
+    if path ~= nil then
+        if path ~= settle_path then
+            settle_path = path
+            settle_same = 0
+        end
+        settle_same = settle_same + 1
+    end
+    if settle_same >= M.SETTLE_POLLS or settle_total >= M.SETTLE_MAX_POLLS then
+        settling = false
+    end
+    return settling
+end
+
 local function poll_music()
     local music = SoundPlayer.currentMusic
     if music == nil then
@@ -829,6 +864,7 @@ local function poll_music()
         clip = music[1]
     end
     if clip == nil then
+        is_settling(nil)
         return
     end
     local sound_path = clip.SoundPath
@@ -839,7 +875,7 @@ local function poll_music()
     if type(path) ~= "string" or path == "" then
         return
     end
-    if path == last_shown_path then
+    if is_settling(path) or path == last_shown_path then
         return
     end
     local title = M.format_title(path)
@@ -848,6 +884,15 @@ local function poll_music()
 end
 
 local function advance_animation(hold_seconds, always_show)
+    -- While a new round's songs are still changing, a card with the last song's name would be wrong: let it leave.
+    if settling and settle_path ~= nil and settle_path ~= last_shown_path then
+        always_show = false
+        if phase == "in" or phase == "hold" then
+            phase = "out"
+            out_u = math.sqrt(1 - progress)
+        end
+    end
+
     if phase == "hidden" then
         if always_show and last_shown_path ~= nil then
             phase = "in"
@@ -988,6 +1033,13 @@ if not disabled then
     end)
     if not ok then
         turn_off("could not patch Barotrauma.GUI.Update (" .. tostring(err) .. ").")
+    end
+end
+
+if not disabled then
+    local ok, err = pcall(function() Hook.Add("roundStart", M.ROUND_HOOK_ID, on_round_start) end)
+    if not ok then
+        log_once("round", "could not add roundStart hook (" .. tostring(err) .. "); no wait at round start.")
     end
 end
 

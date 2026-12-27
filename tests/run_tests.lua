@@ -1201,6 +1201,79 @@ test("each step of reaching the music field names itself when it fails", functio
     end
 end)
 
+local function start_round()
+    for _, fn in pairs(world.hooks.roundStart) do fn() end
+end
+
+test("round start waits until one song stays", function()
+    reset_stubs()
+    local mod = load_mod()
+    start_round()
+    for i = 1, 3 do -- the game tries three songs, 8 s each
+        world.current_music = { [1] = make_clip("Music/Try " .. i .. ".ogg", world.vanilla_pkg), }
+        step_gui(8 * 60)
+        eq("song " .. i .. " not shown", mod._debug_state().phase, "hidden")
+    end
+    world.current_music = {}
+    step_gui(60) -- a gap between songs
+    world.current_music = { [1] = make_clip(SONG, world.vanilla_pkg), }
+    step_gui(10 * 60)
+    eq("not yet after 10 s", mod._debug_state().phase, "hidden")
+    step_gui(75)
+    eq("shown after 11 s", mod._debug_state().title_tb.Text, "Wondrous Places")
+    world.current_music = { [1] = make_clip("Music/Second Song.ogg", world.vanilla_pkg), }
+    step_gui(16)
+    eq("later songs show at once", mod._debug_state().title_tb.Text, "Second Song")
+end)
+
+test("Always show does not keep the old song's name while a new round settles", function()
+    reset_stubs({ settings = { AlwaysShow = make_setting(true), }, })
+    local mod = load_mod()
+    world.current_music = { [1] = make_clip("Music/Old Song.ogg", world.vanilla_pkg), }
+    step_gui(60)
+    start_round()
+    step_gui(60)
+    eq("same song playing on: card stays", mod._debug_state().phase, "hold")
+    world.current_music = { [1] = make_clip(SONG, world.vanilla_pkg), }
+    step_gui(40)
+    eq("another song: card leaves", mod._debug_state().phase, "hidden")
+    step_gui(9 * 60)
+    eq("and stays away", mod._debug_state().phase, "hidden")
+    step_gui(2 * 60)
+    eq("then shows the song that stayed", mod._debug_state().title_tb.Text, "Wondrous Places")
+    eq("and keeps it", mod._debug_state().phase, "hold")
+    start_round() -- a second round, quiet at first
+    world.current_music = {}
+    step_gui(5 * 60)
+    world.current_music = { [1] = make_clip("Music/Second Song.ogg", world.vanilla_pkg), }
+    step_gui(60)
+    eq("the second round counts from zero", mod._debug_state().phase, "hidden")
+end)
+
+test("round start stops waiting after 45 s, also after a quiet start", function()
+    reset_stubs()
+    local mod = load_mod()
+    start_round()
+    for i = 1, 44 do
+        world.current_music = { [1] = make_clip("Music/Try " .. i .. ".ogg", world.vanilla_pkg), }
+        step_gui(60)
+    end
+    eq("still waiting at 44 s", mod._debug_state().phase, "hidden")
+    step_gui(75)
+    eq("shown at 45 s", mod._debug_state().phase, "hold")
+    reset_stubs()
+    mod = load_mod()
+    start_round()
+    step_gui(46 * 60) -- no music
+    world.current_music = { [1] = make_clip(SONG, world.vanilla_pkg), }
+    step_gui(16)
+    eq("no wait after 45 s of quiet", mod._debug_state().phase, "in")
+    start_round()
+    world.current_music = { [1] = make_clip("Music/Second Song.ogg", world.vanilla_pkg), }
+    step_gui(16)
+    eq("the next round waits again", mod._debug_state().title_tb.Text, "Wondrous Places")
+end)
+
 test("a failed Frame leaves nothing on the canvas and the next tick rebuilds", function()
     reset_stubs({ fail_frame = true, })
     local mod = load_mod()

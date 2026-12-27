@@ -29,6 +29,9 @@ Offline tests use stubs for Barotrauma's GUI, layout rectangles, fonts, sprite l
 - [ ] **1. First song in a round**
   - **Steps:** Launch the game with music on, load a campaign or start a single player round, and wait for the music to start. Then open the console (**F3**).
   - **Expected:** No card in the main menu (LuaCs does not run mods there). In the round, the card slides in from the right edge, below the top button bar: dark device panel, round sonar tile with a music note, four moving green bars beside `NOW PLAYING`, the song in cream and `Barotrauma soundtrack` (or the music mod's name) in grey. The panel's top edge covers no text. The console shows one `[Now Playing] <song> (<source>)` line and no `[LUA ERROR]` or overload warning.
+- [ ] **1a. Wait at round start**
+  - **Steps:** Load a campaign docked at an outpost and listen to the music.
+  - **Expected:** No card while the game changes songs, also with **Always show** on. It appears about 11 seconds after the last change, or after 45 seconds at most. Later song changes show at once.
 - [ ] **2. Click-through (`CanBeFocused = false`)**
   - **Steps:** Move the cursor over the visible card and click buttons or world objects underneath it (easier to test with **Always show** enabled).
   - **Expected:** Clicks pass straight through the card; the card never takes focus or blocks interaction.
