@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Read by Lua For Barotrauma (LuaCs): runs the client Lua files listed here with IsAutorun="true", and loads the
+     client settings shown in Settings -> Mods -> Now Playing. -->
+<ModConfig>
+  <Lua File="%ModDir%/Lua/Autorun/init.lua" IsAutorun="true" Target="Client" />
+  <Config File="%ModDir%/Config/Settings.xml" Target="Client" />
+</ModConfig>
