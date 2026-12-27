@@ -8,6 +8,7 @@ A client-side Barotrauma mod that slides in a small card whenever the main music
 
 - Watches the game's main background music track (slots 2 to 6, such as biome noise loops and intensity layers, are ignored).
 - Slides a compact HUD card in from the nearest side edge when a new song starts, holds it for a few seconds, and slides it back out.
+- Waits at the start of a round until one song has played for about 11 seconds, because the game may start a few songs before it settles.
 - Works in the multiplayer lobby, in a round (also while paused) and in the editors, and never takes a mouse click.
 - **Not in the main menu or on loading screens:** Lua For Barotrauma does not run mods in the main menu, and the game does not update its HUD while loading.
 - Formats track names cleanly from the music file name (strips extensions, replaces underscores with spaces, removes leading `Layer <n> - ` prefixes) and shows **Barotrauma soundtrack** for vanilla tracks or the mod's package name for modded music.
