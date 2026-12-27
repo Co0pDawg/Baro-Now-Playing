@@ -2,7 +2,7 @@
 
 A client-side Barotrauma mod that slides in a small card whenever the main music track changes, showing the song title and which soundtrack or mod it came from.
 
-> **Status:** Built and verified with offline tests and engine metadata checks; **not yet tested in game or multiplayer**.
+> **Status:** Built and verified with offline tests and engine metadata checks; a first run in game worked. **Not yet tested in multiplayer**.
 
 ## What it does
 
