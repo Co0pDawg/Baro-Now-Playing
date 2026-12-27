@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Now Playing" corepackage="false" modversion="0.1.0" gameversion="1.15.41.0">
+  <Text file="%ModDir%/Texts/English.xml" />
+</contentpackage>
