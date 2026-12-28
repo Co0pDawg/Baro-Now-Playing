@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Now Playing texts: LuaCs looks up Mod Settings strings as <package name>.<setting>.<field> with the package name
+     XML-encoded (space is _x0020_). -->
+<infotexts language="English" nowhitespace="false" translatedname="English">
+  <Now_x0020_Playing.Corner.DisplayName>Card corner</Now_x0020_Playing.Corner.DisplayName>
+  <Now_x0020_Playing.Corner.Description>Which corner of the screen the Now Playing card slides into.</Now_x0020_Playing.Corner.Description>
+  <Now_x0020_Playing.Corner.Tooltip>Choose TopRight (default), TopLeft, BottomLeft or BottomRight. The card clears the surrounding HUD bars in each corner.</Now_x0020_Playing.Corner.Tooltip>
+  <Now_x0020_Playing.Corner.DisplayCategory>Now Playing</Now_x0020_Playing.Corner.DisplayCategory>
+  <Now_x0020_Playing.Seconds.DisplayName>Display seconds</Now_x0020_Playing.Seconds.DisplayName>
+  <Now_x0020_Playing.Seconds.Description>How many seconds the card stays on screen before sliding out (2 to 30).</Now_x0020_Playing.Seconds.Description>
+  <Now_x0020_Playing.Seconds.Tooltip>Ignored while Always show is enabled.</Now_x0020_Playing.Seconds.Tooltip>
+  <Now_x0020_Playing.Seconds.DisplayCategory>Now Playing</Now_x0020_Playing.Seconds.DisplayCategory>
+  <Now_x0020_Playing.AlwaysShow.DisplayName>Always show</Now_x0020_Playing.AlwaysShow.DisplayName>
+  <Now_x0020_Playing.AlwaysShow.Description>Keep the Now Playing card on screen instead of sliding it out after a few seconds.</Now_x0020_Playing.AlwaysShow.Description>
+  <Now_x0020_Playing.AlwaysShow.Tooltip>When enabled, the card stays visible once a song plays and updates in place whenever the track changes.</Now_x0020_Playing.AlwaysShow.Tooltip>
+  <Now_x0020_Playing.AlwaysShow.DisplayCategory>Now Playing</Now_x0020_Playing.AlwaysShow.DisplayCategory>
+</infotexts>

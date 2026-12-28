@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Now Playing settings, loaded by Lua For Barotrauma through ModConfig.xml; texts in Texts/English.xml. Read live
+     while the game runs. Corner: screen corner for the card. Seconds: how long the card stays on screen (2 to 30).
+     AlwaysShow: keep the card on screen; its text changes with the song. -->
+<Configuration>
+  <Settings>
+    <Setting Name="Corner" Type="listString" Value="TopRight">
+      <Values>
+        <Value Value="TopRight" />
+        <Value Value="TopLeft" />
+        <Value Value="BottomLeft" />
+        <Value Value="BottomRight" />
+      </Values>
+    </Setting>
+    <Setting Name="Seconds" Type="rangeInt" Value="5" Min="2" Max="30" Steps="29" />
+    <Setting Name="AlwaysShow" Type="bool" Value="false" />
+  </Settings>
+</Configuration>
